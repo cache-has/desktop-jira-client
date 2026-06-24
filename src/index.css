@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-surface: #f4f5f7;
+  --color-border: #dfe1e6;
+  --color-text: #172b4d;
+  --color-muted: #5e6c84;
+  --color-primary: #0052cc;
+  --color-primary-hover: #0747a6;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Let the desktop window feel native: no text selection on chrome, no overscroll. */
+button,
+.no-select {
+  user-select: none;
+}
+
+* {
+  overscroll-behavior: none;
+}
