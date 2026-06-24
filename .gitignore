@@ -12,6 +12,24 @@ dist
 dist-ssr
 *.local
 
+# Build artifacts & installers (Tauri release output lives under src-tauri/target)
+src-tauri/target/
+*.dmg
+*.app/
+*.AppImage
+*.deb
+*.rpm
+*.msi
+*.exe
+
+# Secrets, environment, and signing keys
+.env
+.env.*
+*.pem
+*.p12
+*.key
+.tauri/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
