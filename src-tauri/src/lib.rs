@@ -13,6 +13,7 @@ pub fn run() {
             jira::has_token,
             jira::jira_request,
             jira::upload_attachments,
+            jira::write_file,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

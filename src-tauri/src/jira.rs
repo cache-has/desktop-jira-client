@@ -38,6 +38,13 @@ pub fn has_token(account_id: String) -> Result<bool, AppError> {
     }
 }
 
+/// Write raw bytes to an absolute path on disk. Used by the timeline feature to
+/// save an exported chart (PNG) to a location the user picks via the save dialog.
+#[tauri::command]
+pub fn write_file(path: String, bytes: Vec<u8>) -> Result<(), AppError> {
+    std::fs::write(&path, &bytes).map_err(|e| AppError::Other(e.to_string()))
+}
+
 /// A single authenticated request against a Jira Cloud REST endpoint.
 /// The token never leaves the Rust side — only the account id is sent from JS.
 #[derive(Deserialize)]

@@ -9,6 +9,7 @@
     "opener:allow-open-url",
     "store:default",
     "dialog:default",
-    "dialog:allow-open"
+    "dialog:allow-open",
+    "dialog:allow-save"
   ]
 }

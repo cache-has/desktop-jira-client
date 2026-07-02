@@ -181,6 +181,27 @@ export interface Filter {
   favourite?: boolean;
 }
 
+// --- Changelog (issue history) ----------------------------------------------
+
+/** One field change inside a changelog history entry. */
+export interface ChangeItem {
+  field: string; // e.g. "status", "assignee"
+  fieldId?: string;
+  fieldtype?: string; // "jira" | "custom"
+  from?: string | null;
+  fromString?: string | null;
+  to?: string | null;
+  toString?: string | null;
+}
+
+/** One changelog entry: a set of field changes made together at `created`. */
+export interface ChangeHistory {
+  id: string;
+  author?: JiraUser;
+  created: string; // ISO timestamp
+  items: ChangeItem[];
+}
+
 /** Generic paginated response used by the agile + platform "search" endpoints. */
 export interface Page<T> {
   values: T[];

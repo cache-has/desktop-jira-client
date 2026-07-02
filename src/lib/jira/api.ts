@@ -20,6 +20,7 @@ import type {
   Comment,
   Filter,
   Page,
+  ChangeHistory,
 } from "../../types/jira";
 
 /** Helper for write requests that return no useful body (or just a created ref). */
@@ -192,6 +193,20 @@ export async function getIssue(
   return get<Issue>(account, `/rest/api/3/issue/${issueKey}`, {
     fields: DETAIL_FIELDS,
   });
+}
+
+/**
+ * Full status/field history for an issue, oldest first. Drains the paginated
+ * `/changelog` endpoint so issues with long histories aren't truncated.
+ */
+export async function getIssueChangelog(
+  account: AccountCredential,
+  issueKey: string,
+): Promise<ChangeHistory[]> {
+  return getAllValues<ChangeHistory>(
+    account,
+    `/rest/api/3/issue/${issueKey}/changelog`,
+  );
 }
 
 // --- Issue create / edit / transition ---------------------------------------

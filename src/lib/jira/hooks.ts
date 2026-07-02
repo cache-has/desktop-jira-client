@@ -82,6 +82,16 @@ export function useIssue(issueKey: string | undefined) {
   });
 }
 
+export function useIssueChangelog(issueKey: string | undefined) {
+  const account = useActiveAccount();
+  return useQuery({
+    queryKey: ["changelog", account?.id, issueKey],
+    enabled: !!account && !!issueKey,
+    staleTime: 60_000,
+    queryFn: () => api.getIssueChangelog(account!, issueKey!),
+  });
+}
+
 export function useTransitions(issueKey: string | undefined) {
   const account = useActiveAccount();
   return useQuery({

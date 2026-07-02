@@ -64,6 +64,11 @@ export function AppShell() {
               Search
             </NavLink>
           )}
+          {hasAccounts && (
+            <NavLink to="/timeline" className={navItemClass}>
+              Timeline
+            </NavLink>
+          )}
 
           {hasAccounts && (
             <>
